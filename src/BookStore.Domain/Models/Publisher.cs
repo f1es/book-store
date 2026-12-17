@@ -2,7 +2,7 @@
 
 namespace BookStore.Domain.Models;
 
-public sealed class Publisher : IEntity
+public sealed class Publisher : IIdentifiable
 {
     public int Id { get; set; }
     public string Name { get; set; } = default!;

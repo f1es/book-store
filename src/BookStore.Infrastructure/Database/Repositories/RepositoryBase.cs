@@ -6,7 +6,7 @@ using System.Linq.Expressions;
 
 namespace BookStore.Infrastructure.Database.Repositories;
 
-public abstract class RepositoryBase<TEntity> : IRepositoryBase<TEntity> where TEntity : class, IEntity
+public abstract class RepositoryBase<TEntity> : IRepositoryBase<TEntity> where TEntity : class, IIdentifiable
 {
     private readonly BookStoreDbContext _dbContext;
 

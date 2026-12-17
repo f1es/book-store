@@ -1,6 +1,6 @@
 ﻿namespace BookStore.Domain.Abstractions;
 
-public interface IEntity
+public interface IIdentifiable
 {
     public int Id { get; set; }
 }

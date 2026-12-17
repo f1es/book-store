@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 
 namespace BookStore.Infrastructure.Database.Repositories;
 
-public class BulkRepository<TEntity> : IBulkRepository<TEntity> where TEntity : class, IEntity
+public class BulkRepository<TEntity> : IBulkRepository<TEntity> where TEntity : class, IIdentifiable
 {
     private readonly BookStoreDbContext _dbContext;
 

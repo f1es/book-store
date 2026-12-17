@@ -2,7 +2,7 @@
 
 namespace BookStore.Domain.Models;
 
-public sealed class Author : IEntity
+public sealed class Author : IIdentifiable
 {
     public int Id { get; set; }
     public string FirstName { get; set; } = default!;
