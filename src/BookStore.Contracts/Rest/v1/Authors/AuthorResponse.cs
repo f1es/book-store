@@ -1,9 +1,9 @@
 ﻿namespace BookStore.Contracts.Rest.v1.Authors;
 
-public record AuthorDto(
+public record AuthorResponse(
     int Id,
     string FirstName,
     string LastName,
-    string Biography,
+    string? Biography,
     DateOnly Birthday,
-    string Nationality);
+    string? Nationality);

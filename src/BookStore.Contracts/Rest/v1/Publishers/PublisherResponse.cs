@@ -1,6 +1,7 @@
 ﻿namespace BookStore.Contracts.Rest.v1.Publishers;
 
-public record CreatePublisherDto(
+public record PublisherResponse(
+    int Id,
     string Name,
     string Address,
     string? Website);

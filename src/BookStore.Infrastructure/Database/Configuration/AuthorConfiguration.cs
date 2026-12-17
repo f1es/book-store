@@ -11,15 +11,15 @@ public class AuthorConfiguration : IEntityTypeConfiguration<Author>
         builder.HasKey(a => a.Id);
 
         builder.Property(a => a.FirstName)
-            .HasMaxLength(128)
+            .HasMaxLength(Author.Constraints.FirstName.MaxLength)
             .IsRequired();
 
         builder.Property(a => a.LastName)
-            .HasMaxLength(128)
+            .HasMaxLength(Author.Constraints.LastName.MaxLength)
             .IsRequired();
 
         builder.Property(a => a.Biography)
-            .HasMaxLength(512)
+            .HasMaxLength(Author.Constraints.Biography.MaxLength)
             .IsRequired();
 
         builder.HasMany(a => a.Books)

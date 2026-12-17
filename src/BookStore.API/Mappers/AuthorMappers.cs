@@ -5,21 +5,20 @@ namespace BookStore.API.Mappers;
 
 public static class AuthorMappers
 {
-    public static Author ToModel(this CreateAuthorDto requestDto)
+    public static Author ToModel(this CreateAuthorRequest requestDto, DateOnly today)
     {
-        return new Author
-        {
-            FirstName = requestDto.FirstName,
-            LastName = requestDto.LastName,
-            Biography = requestDto.Biography,
-            Birthday = requestDto.Birthday,
-            Nationality = requestDto.Nationality,
-        };
+        return new Author(
+            requestDto.FirstName,
+            requestDto.LastName,
+            requestDto.Biography,
+            requestDto.Birthday,
+            today,
+            requestDto.Nationality);
     }
 
-    public static AuthorDto ToResponse(this Author author)
+    public static AuthorResponse ToResponse(this Author author)
     {
-        return new AuthorDto(
+        return new AuthorResponse(
             author.Id,
             author.FirstName,
             author.LastName,

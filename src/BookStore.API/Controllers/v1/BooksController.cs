@@ -1,6 +1,7 @@
 ﻿using BookStore.API.Extensions;
 using BookStore.API.Mappers;
 using BookStore.Application.Abstractions.Database.Models;
+using BookStore.Application.Extensions;
 using BookStore.Contracts.Applications.Services;
 using BookStore.Contracts.Rest.v1.Books;
 using Microsoft.AspNetCore.Mvc;
@@ -9,18 +10,19 @@ namespace BookStore.API.Controllers.v1;
 
 [ApiController]
 [Route("api/v1/books")]
-[ProducesResponseType(StatusCodes.Status500InternalServerError)]
 public sealed class BooksController : ControllerBase
 {
     private readonly IBooksService _booksService;
+    private readonly TimeProvider _timeProvider;
 
-    public BooksController(IBooksService booksService)
+    public BooksController(IBooksService booksService, TimeProvider timeProvider)
     {
         _booksService = booksService;
+        _timeProvider = timeProvider;
     }
 
     [HttpGet("{id:int}")]
-    [ProducesResponseType(typeof(BookDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BookResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetBook([FromRoute] int id, CancellationToken ct)
     {
@@ -30,7 +32,7 @@ public sealed class BooksController : ControllerBase
     }
 
     [HttpGet]
-    [ProducesResponseType(typeof(PagedCollection<BookDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PagedCollection<BookResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetBooks([FromQuery] PaginationParameters pagination, CancellationToken ct)
     {
         var books = await _booksService.GetCollectionAsync(pagination, ct);
@@ -39,11 +41,13 @@ public sealed class BooksController : ControllerBase
     }
 
     [HttpPost]
-    [ProducesResponseType(typeof(BookDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BookResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> CreateBook([FromBody] CreateBookDto requestDto, CancellationToken ct)
+    public async Task<IActionResult> CreateBook([FromBody] CreateBookRequest requestDto, CancellationToken ct)
     {
-        var result = await _booksService.CreateAsync(requestDto.ToModel(), ct);
+        var book = requestDto.ToModel(_timeProvider.GetUtcNow().ToDateOnly());
+
+        var result = await _booksService.CreateAsync(book, ct);
 
         return result.ToActionResult(b => b.ToResponse());
     }
@@ -62,9 +66,11 @@ public sealed class BooksController : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> UpdateBook([FromRoute] int id, [FromBody] CreateBookDto requestDto, CancellationToken ct)
+    public async Task<IActionResult> UpdateBook([FromRoute] int id, [FromBody] CreateBookRequest requestDto, CancellationToken ct)
     {
-        var result = await _booksService.UpdateAsync(id, requestDto.ToModel(), ct);
+        var book = requestDto.ToModel(_timeProvider.GetUtcNow().ToDateOnly());
+
+        var result = await _booksService.UpdateAsync(id, book, ct);
 
         return result.ToActionResult();
     }

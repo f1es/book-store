@@ -11,15 +11,19 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.HasKey(x => x.Id);
 
         builder.Property(b => b.Title)
-            .HasMaxLength(128)
+            .HasMaxLength(Book.Constraints.Title.MaxLength)
             .IsRequired();
 
         builder.Property(b => b.Description)
-            .HasMaxLength(512)
+            .HasMaxLength(Book.Constraints.Description.MaxLength)
             .IsRequired(false);
 
         builder.Property(b => b.Price)
             .HasPrecision(18, 2);
+
+        builder.Property(b => b.WeightKg);
+
+        builder.Property(b => b.Pages);
 
         builder.HasOne(b => b.Author)
             .WithMany(a => a.Books)

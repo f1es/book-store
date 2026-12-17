@@ -21,6 +21,14 @@ services:
         volumes:
             - book-store-cache-data:/var/storages/book-store-cache
 
+    book-store-victoria-logs:
+      image: docker.io/victoriametrics/victoria-logs:1.54.0
+      container_name: book-store-victoria-logs
+      ports:
+            - "9428:9428"
+      volumes:
+            - book-store-logs-data:/var/storages/book-store-logs
+
 networks:
     book-store-network:
         name: book-store-network
@@ -28,4 +36,5 @@ networks:
 volumes:
     book-store-mssql-data:
     book-store-cache-data:
+    book-store-logs-data:
         

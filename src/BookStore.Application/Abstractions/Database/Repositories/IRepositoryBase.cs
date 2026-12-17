@@ -4,7 +4,7 @@ using System.Linq.Expressions;
 
 namespace BookStore.Application.Abstractions.Database.Repositories;
 
-public interface IRepositoryBase<TEntity> where TEntity : IEntity
+public interface IRepositoryBase<TEntity> where TEntity : IIdentifiable
 {
     Task<TEntity?> GetByIdAsync(
         int id,

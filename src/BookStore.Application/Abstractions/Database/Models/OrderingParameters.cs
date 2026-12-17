@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 
 namespace BookStore.Application.Abstractions.Database.Models;
 
-public class OrderingParameters<TEntity> where TEntity : IEntity
+public class OrderingParameters<TEntity> where TEntity : IIdentifiable
 {
     public Expression<Func<TEntity, object>> OrderingProperty { get; set; } = default!;
     public Order Order { get; set; } = Order.Ascending;

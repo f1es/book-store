@@ -20,7 +20,7 @@ public sealed class PublishersController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    [ProducesResponseType(typeof(PublisherDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PublisherResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetPublisher([FromRoute] int id, CancellationToken ct)
     {
@@ -30,7 +30,7 @@ public sealed class PublishersController : ControllerBase
     }
 
     [HttpGet]
-    [ProducesResponseType(typeof(PagedCollection<PublisherDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PagedCollection<PublisherResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPublishers([FromQuery] PaginationParameters pagination, CancellationToken ct)
     {
         var books = await _publishersService.GetCollectionAsync(pagination, ct);
@@ -39,9 +39,9 @@ public sealed class PublishersController : ControllerBase
     }
 
     [HttpPost]
-    [ProducesResponseType(typeof(PublisherDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PublisherResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> CreatePublisher([FromBody] CreatePublisherDto requestDto, CancellationToken ct)
+    public async Task<IActionResult> CreatePublisher([FromBody] CreatePublisherRequest requestDto, CancellationToken ct)
     {
         var result = await _publishersService.CreateAsync(requestDto.ToModel(), ct);
 
@@ -62,7 +62,7 @@ public sealed class PublishersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> UpdatePublisher([FromRoute] int id, [FromBody] CreatePublisherDto requestDto, CancellationToken ct)
+    public async Task<IActionResult> UpdatePublisher([FromRoute] int id, [FromBody] CreatePublisherRequest requestDto, CancellationToken ct)
     {
         var result = await _publishersService.UpdateAsync(id, requestDto.ToModel(), ct);
 

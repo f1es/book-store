@@ -5,18 +5,20 @@ namespace BookStore.API.Mappers;
 
 public static class PublisherMappers
 {
-    public static Publisher ToModel(this CreatePublisherDto requestDto) =>
-        new Publisher()
-        {
-            Name = requestDto.Name,
-            Address = requestDto.Address,
-            Website = requestDto.Website,
-        };
+    public static Publisher ToModel(this CreatePublisherRequest requestDto)
+    {
+        return new Publisher(
+            requestDto.Name,
+            requestDto.Address,
+            requestDto.Website);
+    }
 
-    public static PublisherDto ToResponse(this Publisher publisher) =>
-        new PublisherDto(
+    public static PublisherResponse ToResponse(this Publisher publisher)
+    {
+        return new PublisherResponse(
             publisher.Id,
             publisher.Name,
             publisher.Address,
             publisher.Website);
+    }
 }

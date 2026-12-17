@@ -1,5 +1,6 @@
 ﻿using BookStore.Application.Abstractions.Database.Models;
 using BookStore.Application.Abstractions.Database.Repositories;
+using BookStore.Application.Extensions;
 using BookStore.Application.Results;
 using BookStore.Contracts.Applications.Services;
 using BookStore.Contracts.Infrastructure.Database;
@@ -11,13 +12,16 @@ public class AuthorsService : IAuthorsService
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IBulkRepository<Author> _bulkRepository;
+    private readonly TimeProvider _timeProvider;
 
     public AuthorsService(
         IUnitOfWork unitOfWork, 
-        IBulkRepository<Author> bulkRepository)
+        IBulkRepository<Author> bulkRepository,
+        TimeProvider timeProvider)
     {
         _unitOfWork = unitOfWork;
         _bulkRepository = bulkRepository;
+        _timeProvider = timeProvider;
     }
 
     public async Task<ServiceResult<Author>> CreateAsync(Author author, CancellationToken ct = default)
@@ -59,7 +63,7 @@ public class AuthorsService : IAuthorsService
             return ServiceResult.NotFound("Author not found");
         }
 
-        existingAuthor.Update(author);
+        existingAuthor.Update(author, _timeProvider.GetUtcNow().ToDateOnly());
         await _unitOfWork.SaveChangesAsync(ct);
 
         return ServiceResult.Success();

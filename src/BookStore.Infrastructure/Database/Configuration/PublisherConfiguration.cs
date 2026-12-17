@@ -11,10 +11,10 @@ public class PublisherConfiguration : IEntityTypeConfiguration<Publisher>
         builder.HasKey(p => p.Id);
 
         builder.Property(p => p.Name)
-            .HasMaxLength(128);
+            .HasMaxLength(Publisher.Constraints.Name.MaxLength);
 
         builder.Property(p => p.Address)
-            .HasMaxLength(512);
+            .HasMaxLength(Publisher.Constraints.Address.MaxLength);
         
         builder.Property(p => p.Website)
             .HasMaxLength(512)

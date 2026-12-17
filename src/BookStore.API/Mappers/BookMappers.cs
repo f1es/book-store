@@ -5,19 +5,23 @@ namespace BookStore.API.Mappers;
 
 public static class BookMappers
 {
-    public static Book ToModel(this CreateBookDto bookRequestDto) =>
-        new Book
-        {
-            Title = bookRequestDto.Title,
-            Description = bookRequestDto.Description,
-            PublicationDate = bookRequestDto.PublicationDate,
-            Price = bookRequestDto.Price,
-            AuthorId = bookRequestDto.AuthorId,
-            PublisherId = bookRequestDto.PublisherId,
-        };
+    public static Book ToModel(this CreateBookRequest bookRequestDto, DateOnly today)
+    {
+        return new Book(
+            bookRequestDto.Title,
+            bookRequestDto.Description,
+            bookRequestDto.PublicationDate,
+            today,
+            bookRequestDto.Price,
+            bookRequestDto.Pages,
+            bookRequestDto.WeightKg,
+            bookRequestDto.AuthorId,
+            bookRequestDto.PublisherId);
+    }
 
-    public static BookDto ToResponse(this Book book) =>
-        new BookDto(
+    public static BookResponse ToResponse(this Book book)
+    {
+        return new BookResponse(
             book.Id,
             book.Title,
             book.Description,
@@ -25,4 +29,6 @@ public static class BookMappers
             book.Price,
             book.AuthorId,
             book.PublisherId);
+    }
+        
 }

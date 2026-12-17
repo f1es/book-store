@@ -19,6 +19,8 @@ public static class DependencyInjection
         services.AddScoped<IAuthorsService, AuthorsService>();
         services.AddScoped<IPublishersService, PublishersService>();
 
+        services.AddSingleton(TimeProvider.System);
+
         return services;
     }
 }
